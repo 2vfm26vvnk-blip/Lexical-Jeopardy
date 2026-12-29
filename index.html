@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#12283d">
+<title>Winter Quest • English A2</title>
+<style>
+:root{--ink:#172e44;--night:#0b1c2d;--ice:#e9f8ff;--muted:#a9c7d9;--line:#ffffff22;--gold:#ffdc95;--mint:#b8f5de;--dark:#102a40;--blue:#77c7fd;--radius:18px}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 18% 0%,#285d75 0,transparent 50%),radial-gradient(ellipse at 83% 30%,#2d4268 0,transparent 43%),linear-gradient(145deg,#102b40,#091928 75%);color:var(--ice);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #ffdc95;outline-offset:3px}button:disabled{cursor:default}button{color:inherit}button,.tile{ -webkit-tap-highlight-color:transparent} .snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}.snow span{position:absolute;color:#d4f4ff;opacity:.38;animation:drift 18s linear infinite;left:var(--x);top:-24px;font-size:var(--s);animation-delay:var(--d)}@keyframes drift{to{transform:translate(50px,calc(100vh + 50px)) rotate(120deg)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.shell{max-width:1450px;margin:auto;padding:28px 30px 18px}.top{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:23px}.eyebrow{display:flex;align-items:center;gap:8px;color:#b8e4f2;font-size:12px;letter-spacing:.16em;font-weight:800;text-transform:uppercase}.eyebrow span{border:1px solid #b1edec55;padding:4px 8px;border-radius:20px;letter-spacing:.08em;background:#b9f1ef12}h1{font-size:clamp(35px,5vw,67px);font-weight:850;margin:3px 0 0;letter-spacing:-.065em;line-height:1.04}h1 em{font-style:normal;color:var(--gold);font-weight:850} .sub{color:#c3dfeb;margin:8px 0 0;font-size:15px}.actions{display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap;padding-top:5px}.btn{border:1px solid #c9e5f346;border-radius:13px;background:#d9f2ff0d;color:#eefaff;padding:10px 15px;font-weight:750;font-size:14px;white-space:nowrap;transition:.15s}.btn:hover{background:#d9f2ff24;transform:translateY(-1px)}.btn.primary{background:var(--gold);color:#293536;border-color:var(--gold)}.btn.primary:hover{background:#ffe5b5}.btn.success{background:#b8f5de;color:#133a37;border:0}.btn.danger{background:#ffe1dc;color:#8e3539;border:0}.btn.ghost{color:#deecf5}.btn.small{font-size:12px;padding:7px 10px}.btn:disabled{opacity:.42;transform:none}.scoreboard{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:19px}.team{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;background:linear-gradient(112deg,#eefaff,#d2eaf5);color:var(--ink);border:2px solid transparent;border-radius:var(--radius);padding:16px 18px;min-height:108px;box-shadow:0 6px 24px #00000015;transition:.2s}.team.active{border-color:var(--gold);box-shadow:0 0 0 3px #ffd78b32,0 6px 35px #ffc45a1a}.team:nth-child(2){background:linear-gradient(115deg,#edf9ff,#d6e0ff)}.team-left{min-width:0;display:flex;gap:12px;align-items:center}.team-avatar{display:grid;place-items:center;flex:none;width:50px;height:50px;background:#ffffffaf;border-radius:15px;font-size:30px;box-shadow:0 2px 6px #0000000c}.turn-label{font-size:10px;letter-spacing:.11em;font-weight:900;color:#597790;text-transform:uppercase}.team.active .turn-label{color:#ae5d19}.team-name{display:block;max-width:100%;text-align:left;border:0;background:transparent;color:var(--ink);padding:2px 0;font-weight:850;font-size:clamp(17px,2.1vw,25px);overflow-wrap:anywhere;line-height:1.13}.team-name:hover{text-decoration:underline;text-decoration-style:dotted;text-underline-offset:4px}.score-controls{display:flex;gap:12px;align-items:center}.score{font-variant-numeric:tabular-nums;font-weight:900;font-size:clamp(31px,4.3vw,49px);letter-spacing:-.06em;line-height:1;min-width:45px;text-align:right}.adjust{display:grid;gap:4px}.mini{width:29px;height:27px;border:1px solid #9ab6c5;background:#f7fcff;color:#25445a;border-radius:7px;font-size:18px;line-height:1;font-weight:800}.mini:hover{background:#c9e9ff}.board-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 12px;color:#d0e7f2;font-size:12px;font-weight:650}.progress-wrap{display:flex;gap:9px;align-items:center}.progress{width:90px;height:5px;background:#d6edff23;border-radius:9px;overflow:hidden}.progress i{display:block;height:100%;width:0;background:#baf3df;transition:width .25s}.board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;isolation:isolate}.category{min-width:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;min-height:82px;padding:9px 5px;text-align:center;border-radius:14px;background:#e4f5ff;color:#17374e;box-shadow:0 4px 0 #829eaf45;font-size:clamp(11px,1.3vw,15px);font-weight:900;text-transform:uppercase;letter-spacing:.035em;line-height:1.15}.category:nth-child(2n){background:#d8e6ff}.cat-icon{font-size:24px;line-height:1.1}.tile{position:relative;display:grid;place-items:center;min-height:clamp(77px,8.7vw,119px);border:1px solid #b8e5ff45;border-radius:15px;overflow:hidden;background:linear-gradient(145deg,#347b9b,#224b73);box-shadow:0 5px 0 #0c1932a0,inset 0 0 0 1px #effaff0b;transition:transform .16s,background .16s,border .16s;appearance:none}.tile::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 0 40%,#ffffff0d 40% 43%,transparent 43% 70%,#ffffff08 70% 73%,transparent 73%)}.tile::after{content:"❄";position:absolute;right:9px;top:3px;color:#cdf2ff77;font-size:24px;transform:rotate(12deg)}.tile.alt{background:linear-gradient(145deg,#365a86,#253c68)}.tile:not(:disabled):hover{background:linear-gradient(130deg,#408da9,#366a96);transform:translateY(-3px);border-color:#d9f1ff;box-shadow:0 8px 0 #0c1932a0,0 0 22px #81d8ff25}.tile-value{position:relative;z-index:1;font-size:clamp(25px,3.8vw,40px);font-weight:850;color:#ffdf9a;letter-spacing:-.035em;text-shadow:0 2px 0 #10294199}.tile.used{background:#a2d0e10b;border:1px dashed #b6d2e326;box-shadow:none}.tile.used::after,.tile.used::before{display:none}.tile.used .tile-value{font-size:23px;color:#b7d2df50;text-shadow:none}.footer{display:flex;justify-content:space-between;align-items:center;color:#b1cbd9;font-size:12px;padding:15px 0;gap:15px}.footer button{border:0;background:none;color:#b8d7e8;text-decoration:underline;text-underline-offset:3px;padding:0}.footer button:hover{color:white}
+dialog{max-width:min(780px,calc(100% - 28px));width:100%;padding:0;border:1px solid #d5eeff55;border-radius:24px;color:var(--ice);background:#152c43;box-shadow:0 25px 100px #0008;overflow:auto;max-height:calc(100dvh - 26px)}dialog::backdrop{background:#04101cdc;backdrop-filter:blur(7px)}.modal-inner{padding:27px;position:relative}.modal-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:14px}.modal-head h2{margin:0;font-size:25px;letter-spacing:-.03em}.close{background:#fff0;border:1px solid #ffffff3b;border-radius:50%;width:38px;height:38px;flex:none;font-size:21px;color:#e8f4fa}.close:hover{background:#ffffff1a}.question-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#bad7eb;font-weight:700;font-size:13px}.point-badge{background:#ffdf9a;color:#243a49;border-radius:10px;padding:8px 12px;font-weight:900}.question-content{padding:20px 0 16px}.question-content h2{font-size:clamp(25px,4.7vw,40px);line-height:1.22;letter-spacing:-.025em;margin:8px 0 10px;font-weight:800;white-space:pre-line}.qtype{text-transform:uppercase;font-size:12px;letter-spacing:.12em;color:#9bd4ef;font-weight:800}.question-extra{font-size:16px;color:#afcedf;margin:6px 0 16px}.answer{border:1px solid #99e2cf70;border-radius:17px;background:#86dec91c;padding:18px;margin:8px 0 18px;color:#d0f9eb;white-space:pre-line}.answer strong{font-size:12px;letter-spacing:.14em;color:#9ce7cb;display:block;margin-bottom:7px;text-transform:uppercase}.answer-text{font-size:clamp(20px,3.4vw,27px);font-weight:750}.question-actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center}.question-actions .btn{flex:1;min-height:47px}.timer-row{display:flex;gap:10px;align-items:center;justify-content:flex-end;margin-bottom:15px}.timer{font-size:20px;font-variant-numeric:tabular-nums;font-weight:800;color:var(--gold)}.timer.expired{color:#ffb5ad}.muted{color:#b3cbda}.rules{line-height:1.65;color:#dcebf4;padding-left:23px}.rules li{padding-left:4px;margin-bottom:7px}.modal-note{background:#b8e4ff10;border:1px solid #b8e4ff20;padding:13px;border-radius:12px;font-size:13px;line-height:1.5}.editor-rows{display:grid;gap:12px;margin-top:18px}.editor-row{background:#ffffff09;border:1px solid #ffffff1a;border-radius:12px;padding:12px;display:grid;gap:8px}.editor-row h3{margin:0;font-size:14px;color:#ffdf9a}label{font-size:13px;font-weight:700;color:#c5dbe9}input,textarea{width:100%;border:1px solid #9dc6e148;border-radius:9px;padding:10px 12px;background:#081b2d;color:white}textarea{min-height:68px;resize:vertical}.edit-columns{display:grid;gap:11px;grid-template-columns:1fr 1fr}.sticky-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}.result-card{background:#ffffff0b;border:1px solid #ffffff23;padding:20px;border-radius:16px;margin-top:12px}.result-card.top-score{border-color:#ffd98b;background:#ffdc9510}.result-name{font-weight:800;font-size:20px}.result-score{font-size:40px;font-weight:850;color:#ffdc95;letter-spacing:-.06em}.result-status{font-size:25px;font-weight:800;margin:10px 0 15px}.hidden,[hidden]{display:none!important}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+@media(max-width:850px){.shell{padding:20px 14px}.top{flex-direction:column;gap:12px;margin-bottom:16px}.actions{justify-content:flex-start}.scoreboard{gap:9px}.team{padding:11px;min-height:83px}.team-avatar{height:39px;width:39px;font-size:23px}.team-left{gap:8px}.score-controls{gap:6px}.category{min-height:72px}.board{gap:6px}.tile{min-height:84px}.tile::after{font-size:18px;right:5px}.modal-inner{padding:20px}}
+@media(max-width:560px){.shell{padding:16px 10px}.top{gap:10px}.sub{font-size:13px}.actions{gap:5px}.btn{padding:9px 10px;font-size:12px}.scoreboard{gap:6px}.team{padding:10px 8px;min-height:78px;border-radius:13px}.team-avatar{display:none}.team-name{font-size:16px}.turn-label{font-size:9px}.score{font-size:30px;min-width:27px}.mini{width:22px;height:23px;font-size:15px}.score-controls{gap:4px}.board-scroll{overflow-x:auto;padding:1px 2px 9px;margin:0 -2px;scrollbar-color:#65899e #163049}.board{min-width:500px;gap:5px}.tile{min-height:74px;border-radius:11px}.category{border-radius:11px;font-size:10px;min-height:65px}.cat-icon{font-size:21px}.tile-value{font-size:27px}.board-tools{font-size:11px}.progress{width:48px}.footer{font-size:11px;align-items:flex-start}.edit-columns{grid-template-columns:1fr}.question-actions .btn{flex-basis:42%}}
+</style>
+</head>
+<body>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<main class="shell">
+<header class="top">
+  <div><div class="eyebrow">English classroom <span>A2</span></div><h1>Winter <em>Quest</em> <span aria-hidden="true">❄</span></h1><p class="sub">A snowy vocabulary &amp; grammar challenge for two teams.</p></div>
+  <div class="actions"><button class="btn" id="rulesBtn">How to play</button><button class="btn" id="scoresBtn">Final scores</button><button class="btn" id="editBtn">Edit game</button><button class="btn primary" id="newBtn">New game</button></div>
+</header>
+<section class="scoreboard" id="scoreboard" aria-label="Team scores"></section>
+<div class="board-tools"><div class="progress-wrap"><span id="progressText">0 / 30 completed</span><div class="progress" aria-hidden="true"><i id="progressBar"></i></div></div><button class="btn small" id="undoBtn" disabled>↶ Undo last move</button></div>
+<div class="board-scroll"><section class="board" id="board" aria-label="Winter quiz categories"></section></div>
+<footer class="footer"><span>Choose a category and a point value. Good luck!</span><button id="switchBtn">Switch active team ⇄</button></footer>
+<div class="sr-only" id="live" aria-live="polite"></div>
+</main>
+<dialog id="questionDialog" aria-labelledby="questionText"><div class="modal-inner">
+<div class="modal-head"><div class="question-meta"><span id="qCategory"></span><span class="point-badge" id="qPoints"></span></div><button class="close" id="closeQuestion" aria-label="Close question">×</button></div>
+<div class="timer-row"><span class="muted" id="playingTeam"></span><span class="timer" id="timer">0:30</span><button class="btn small" id="timerBtn">Start timer</button></div>
+<div class="question-content"><div class="qtype" id="qType"></div><h2 id="questionText"></h2></div>
+<div class="answer" id="answerPanel" hidden><strong>Answer / example</strong><div class="answer-text" id="answerText"></div></div>
+<div class="question-actions" id="preAnswer"><button class="btn primary" id="revealBtn">Reveal answer</button><button class="btn ghost" id="skipBeforeBtn">Skip</button></div>
+<div class="question-actions" id="postAnswer" hidden><button class="btn success" id="correctBtn">✓ Correct</button><button class="btn danger" id="incorrectBtn">✕ Incorrect</button><button class="btn" id="skipAfterBtn">Skip</button></div>
+</div></dialog>
+<dialog id="rulesDialog" aria-labelledby="rulesHeading"><div class="modal-inner"><div class="modal-head"><h2 id="rulesHeading">How to play ❄</h2><button class="close" data-close="rulesDialog" aria-label="Close">×</button></div><ol class="rules"><li>Divide the class into two teams. Click a team name to rename it.</li><li>The active team chooses a category and a value from 100 to 500 points.</li><li>Read the question aloud. Use the optional 30-second timer.</li><li>Reveal the answer and award points: a correct answer adds the tile value; an incorrect answer or a skip gives no points.</li><li>After each question, the other team takes a turn. Used tiles cannot be chosen again.</li><li>When all tiles are used, the team with the higher score wins!</li></ol><div class="modal-note">Speaking tasks: accept any understandable A2-level answer that meets the task. The teacher can adjust scores by 100 points, switch teams, or undo the last move.</div><div class="sticky-actions"><button class="btn primary" data-close="rulesDialog">Let's play!</button></div></div></dialog>
+<dialog id="scoresDialog" aria-labelledby="scoresHeading"><div class="modal-inner"><div class="modal-head"><h2 id="scoresHeading">Final scores</h2><button class="close" data-close="scoresDialog" aria-label="Close">×</button></div><div id="results"></div><div class="sticky-actions"><button class="btn primary" data-close="scoresDialog">Back to game</button></div></div></dialog>
+<dialog id="newDialog" aria-labelledby="newHeading"><div class="modal-inner"><div class="modal-head"><h2 id="newHeading">Start a new game?</h2><button class="close" data-close="newDialog" aria-label="Close">×</button></div><p class="muted">Scores and used tiles will be reset. Your team names and edited questions will stay.</p><div class="sticky-actions"><button class="btn primary" id="confirmNew">Start new game</button><button class="btn" data-close="newDialog">Cancel</button></div></div></dialog>
+<dialog id="editDialog" aria-labelledby="editHeading"><div class="modal-inner"><div class="modal-head"><h2 id="editHeading">Edit game</h2><button class="close" data-close="editDialog" aria-label="Close">×</button></div><div class="edit-columns"><label>Team 1<input id="teamName0" maxlength="35"></label><label>Team 2<input id="teamName1" maxlength="35"></label></div><div class="editor-rows" id="editorRows"></div><div class="sticky-actions"><button class="btn primary" id="saveEdits">Save changes</button><button class="btn" id="resetQuestions">Restore original questions</button><button class="btn" data-close="editDialog">Cancel</button></div></div></dialog>
+<script>
+'use strict';
+const defaults=[
+{title:'Winter weather',icon:'🌨️',questions:[
+['Name the word','What white thing falls from the sky in winter?','Snow.'],
+['Choose the word','The temperature is −5°C. Is it hot, warm or cold?','Cold.'],
+['Complete the sentence','There is lots of ice on the road. It is very _____.','Slippery.'],
+['Describe the weather','Use three words to describe a cold winter day.','Example: It is cold, windy and snowy.'],
+['Explain the difference','What is the difference between snow and rain?','Snow is frozen and falls in flakes. Rain is water that falls in drops.']]},
+{title:'Winter clothes',icon:'🧣',questions:[
+['Name the word','You wear this around your neck to keep warm. What is it?','A scarf.'],
+['Guess the item','You wear these on your hands. What are they?','Gloves or mittens.'],
+['Complete the sentence','My feet are cold, so I need warm _____ and boots.','Socks.'],
+['Name three things','Name three things you wear outside on a very cold day.','Example: A coat, a hat and gloves.'],
+['Give advice','Your friend is going outside in the snow. What should they wear? Give two suggestions.','Example: You should wear a warm coat and winter boots.']]},
+{title:'Winter activities',icon:'⛸️',questions:[
+['Name the activity','You move on ice in special boots. What do you do?','Ice skate / go ice skating.'],
+['Guess the activity','You sit on a small object and go down a snowy hill. What do you do?','Go sledding / go sledging.'],
+['Complete the sentence','We use snow to build a big _____. It has a carrot for a nose.','Snowman.'],
+['Make a sentence','Use these words to make a sentence: we / often / go / skiing / in winter.','We often go skiing in winter.'],
+['Speaking','Which winter activity do you like or want to try? Say why.','Example: I want to try skiing because it looks exciting.']]},
+{title:'Winter words',icon:'☕',questions:[
+['Name the word','What hot chocolate drink can you have after playing in the snow?','Hot chocolate / cocoa.'],
+['Guess the word','Water becomes hard when it is very cold. What is it called?','Ice.'],
+['Choose the word','You can see your _____ on a snowy path after you walk on it: footprints, clouds or stars?','Footprints.'],
+['Odd one out','Which word does not belong: snowflake, icicle, sandcastle, frost? Why?','Sandcastle — you usually make it on a beach with sand.'],
+['Guess the word','I am long and thin. I am made of ice and can hang from a roof. What am I?','An icicle.']]},
+{title:'Winter grammar',icon:'✏️',questions:[
+['Present Simple','Choose: It snow / snows a lot in January.','It snows a lot in January.'],
+['Past Simple','Complete: Yesterday we _____ (make) a snowman.','Yesterday we made a snowman.'],
+['Comparatives','Complete: December is _____ (cold) than September.','December is colder than September.'],
+['Present Continuous','Make a sentence: Look! The children _____ (play) in the snow.','Look! The children are playing in the snow.'],
+['Future plans','Use “going to”: What are you going to do during the winter holidays? Say two things.','Example: I am going to visit my grandparents and go ice skating.']]},
+{title:'Let’s talk!',icon:'💬',questions:[
+['Speaking','What is your favourite winter month?','Example: My favourite winter month is January.'],
+['Speaking','Do you like snow? Give one reason.','Example: Yes, I do. I like playing in the snow.'],
+['Speaking','Describe your perfect winter day in two sentences.','Example: I go skating with my friends. Then I drink hot chocolate at home.'],
+['Speaking','Tell us two things you can do indoors when it is very cold.','Example: I can read a book and watch a film.'],
+['Speaking','Imagine you are on a winter holiday. Tell us where you are, what you are wearing and what you are doing.','Example: I am in Lapland. I am wearing a warm jacket and taking photos of the snow.']]}
+];
+const clone=x=>JSON.parse(JSON.stringify(x));
+const KEY='winter-quest-a2-v1';
+const makeState=()=>({version:1,categories:clone(defaults),teams:[{name:'Team Snowflakes',score:0},{name:'Team Polar Bears',score:0}],active:0,used:{},history:[]});
+let state=makeState();
+try{const saved=JSON.parse(localStorage.getItem(KEY));if(saved?.version===1 && saved.categories.length===6 && saved.teams.length===2 && typeof saved.used==='object' && Array.isArray(saved.history))state=saved}catch(e){}
+const $=id=>document.getElementById(id);
+let openTile=null, tick=null, remaining=30;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function remember(){state.history.push(clone({teams:state.teams,active:state.active,used:state.used}));if(state.history.length>150)state.history.shift()}
+function setText(el,text){el.textContent=text;return el}
+function make(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el}
+function announce(text){$('live').textContent=text}
+function render(){
+  const scoreBoard=$('scoreboard');scoreBoard.replaceChildren();
+  state.teams.forEach((team,i)=>{
+    const card=make('article','team'+(state.active===i?' active':''));const left=make('div','team-left');
+    left.append(make('div','team-avatar',i===0?'❄️':'🐻‍❄️'));
+    const info=make('div');info.style.minWidth='0';
+    info.append(make('div','turn-label',state.active===i?'★ Your turn':'Team '+(i+1)));
+    const name=make('button','team-name',team.name);name.type='button';name.title='Rename team';name.onclick=()=>openEditor(true);info.append(name);left.append(info);
+    const controls=make('div','score-controls');controls.append(make('div','score',String(team.score)));
+    const adjust=make('div','adjust');
+    for(const delta of [100,-100]){const btn=make('button','mini',delta>0?'+':'−');btn.title=(delta>0?'Add':'Remove')+' 100 points';btn.setAttribute('aria-label',btn.title+' for '+team.name);btn.onclick=()=>{remember();team.score+=delta;commit();announce(team.name+': '+team.score+' points')};adjust.append(btn)}
+    controls.append(adjust);card.append(left,controls);scoreBoard.append(card);
+  });
+  const board=$('board');board.replaceChildren();
+  for(const category of state.categories){const cell=make('div','category');cell.append(make('div','cat-icon',category.icon),make('span','',category.title));board.append(cell)}
+  let count=0;
+  for(let row=0;row<5;row++){for(let col=0;col<6;col++){
+    const key=col+'-'+row, used=Object.prototype.hasOwnProperty.call(state.used,key), points=(row+1)*100;
+    const btn=make('button','tile'+((row+col)%2?' alt':'')+(used?' used':''));btn.disabled=used;btn.dataset.key=key;
+    btn.setAttribute('aria-label',state.categories[col].title+', '+points+' points'+(used?', completed':''));
+    btn.append(make('span','tile-value',used?'✓':points));
+    if(used)count++;else btn.onclick=()=>openQuestion(col,row);
+    board.append(btn)
+  }}
+  $('progressText').textContent=count+' / 30 completed';$('progressBar').style.width=(count/30*100)+'%';$('undoBtn').disabled=!state.history.length;
+}
+function commit(){save();render()}
+function stopTimer(){if(tick!==null){clearInterval(tick);tick=null}$('timerBtn').textContent=remaining>0&&remaining<30?'Resume':'Start timer';}
+function showTimer(){$('timer').textContent='0:'+String(remaining).padStart(2,'0');$('timer').classList.toggle('expired',remaining===0)}
+function resetTimer(){stopTimer();remaining=30;showTimer();$('timerBtn').textContent='Start timer';$('timerBtn').disabled=false}
+function openQuestion(col,row){
+  openTile={col,row,team:state.active};const q=state.categories[col].questions[row];
+  $('qCategory').textContent=state.categories[col].icon+' '+state.categories[col].title;
+  $('qPoints').textContent=((row+1)*100)+' points';$('qType').textContent=q[0];$('questionText').textContent=q[1];$('answerText').textContent=q[2];
+  $('playingTeam').textContent=state.teams[openTile.team].name; $('answerPanel').hidden=true;$('preAnswer').hidden=false;$('postAnswer').hidden=true;
+  resetTimer();$('questionDialog').showModal();$('revealBtn').focus()
+}
+function reveal(){if(!openTile)return;stopTimer();$('timerBtn').disabled=true;$('answerPanel').hidden=false;$('preAnswer').hidden=true;$('postAnswer').hidden=false;$('correctBtn').focus()}
+function finish(outcome){if(!openTile)return;const {col,row,team}=openTile;const key=col+'-'+row;if(Object.prototype.hasOwnProperty.call(state.used,key))return;
+  remember();const points=(row+1)*100;if(outcome==='correct')state.teams[team].score+=points;
+  state.used[key]={outcome,team};state.active=1-team;openTile=null;$('questionDialog').close();commit();
+  announce(state.teams[state.active].name+' is next.');if(Object.keys(state.used).length===30)showScores();
+}
+function showScores(){const results=$('results');results.replaceChildren();let top=Math.max(...state.teams.map(x=>x.score));const winners=state.teams.filter(x=>x.score===top);const complete=Object.keys(state.used).length===30;
+  results.append(make('p','result-status',winners.length===2?(complete?'🤝 It’s a tie!':'🤝 The teams are tied'):(complete?'🏆 '+winners[0].name+' wins!':'🏆 '+winners[0].name+' is in the lead')));
+  results.append(make('p','muted',Object.keys(state.used).length+' of 30 questions completed'));
+  for(const team of [...state.teams].sort((a,b)=>b.score-a.score)){const row=make('div','result-card'+(team.score===top?' top-score':''));row.append(make('div','result-name',team.name),make('div','result-score',team.score+' pts'));results.append(row)}
+  $('scoresDialog').showModal();
+}
+function openEditor(focusTeam){
+  state.teams.forEach((team,i)=>$('teamName'+i).value=team.name);
+  const rows=$('editorRows');rows.replaceChildren();
+  state.categories.forEach((cat,c)=>{
+    const titleRow=make('div','editor-row');const h=make('h3','',cat.icon+' Category '+(c+1));const label=make('label','','Category name');const title=make('input');title.value=cat.title;title.maxLength=35;title.dataset.category=c;label.append(title);titleRow.append(h,label);rows.append(titleRow);
+    cat.questions.forEach((q,r)=>{
+      const row=make('div','editor-row');row.append(make('h3','',cat.title+' • '+((r+1)*100)+' points'));
+      const labels=['Task type','Question','Answer / example'];
+      q.forEach((val,k)=>{const label=make('label','',labels[k]);const field=make(k===0?'input':'textarea');field.value=val;field.dataset.c=c;field.dataset.r=r;field.dataset.k=k;label.append(field);row.append(label)});
+      rows.append(row)
+    })
+  });
+  $('editDialog').showModal();if(focusTeam)$('teamName0').focus();
+}
+function editorRestore(){const confirmReset=confirm('Replace the editable categories and questions with the original winter questions? Save changes afterward.');if(!confirmReset)return;
+  document.querySelectorAll('[data-category]').forEach(x=>x.value=defaults[Number(x.dataset.category)].title);
+  document.querySelectorAll('[data-c][data-r][data-k]').forEach(x=>x.value=defaults[+x.dataset.c].questions[+x.dataset.r][+x.dataset.k]);
+}
+function saveEditor(){state.teams.forEach((team,i)=>team.name=$('teamName'+i).value.trim()||'Team '+(i+1));document.querySelectorAll('[data-category]').forEach(x=>{const c=+x.dataset.category;state.categories[c].title=x.value.trim()||defaults[c].title});document.querySelectorAll('[data-c][data-r][data-k]').forEach(x=>{let {c,r,k}=x.dataset;state.categories[c].questions[r][k]=x.value.trim()||defaults[c].questions[r][k]});state.history=[];$('editDialog').close();commit()}
+$('rulesBtn').onclick=()=>$('rulesDialog').showModal();$('scoresBtn').onclick=showScores;$('newBtn').onclick=()=>$('newDialog').showModal();$('editBtn').onclick=()=>openEditor(false);$('closeQuestion').onclick=()=>$('questionDialog').close();
+$('questionDialog').addEventListener('close',()=>{stopTimer();openTile=null});$('questionDialog').addEventListener('cancel',()=>{stopTimer();openTile=null});
+$('timerBtn').onclick=()=>{if(tick!==null){stopTimer();return}if(remaining===0){remaining=30;showTimer()}$('timerBtn').textContent='Pause';tick=setInterval(()=>{remaining--;showTimer();if(remaining<=0){stopTimer();$('timerBtn').textContent='Restart';announce('Time is up!')}},1000)};
+$('revealBtn').onclick=reveal;$('correctBtn').onclick=()=>finish('correct');$('incorrectBtn').onclick=()=>finish('incorrect');$('skipBeforeBtn').onclick=$('skipAfterBtn').onclick=()=>finish('skipped');
+$('switchBtn').onclick=()=>{remember();state.active=1-state.active;commit()};$('undoBtn').onclick=()=>{const last=state.history.pop();if(last){Object.assign(state,last);commit();announce('Last move undone.')}};
+$('confirmNew').onclick=()=>{state.teams.forEach(t=>t.score=0);state.active=0;state.used={};state.history=[];$('newDialog').close();commit()};
+$('saveEdits').onclick=saveEditor;$('resetQuestions').onclick=editorRestore;
+document.querySelectorAll('[data-close]').forEach(btn=>btn.onclick=()=>$ (btn.dataset.close).close());
+for(let i=0;i<24;i++){let flake=make('span','','❄');flake.style.setProperty('--x',((i*37+9)%100)+'%');flake.style.setProperty('--s',(10+(i*7)%13)+'px');flake.style.setProperty('--d','-'+((i*11)%23)+'s');$('snow').append(flake)}
+render();
+</script>
+</body>
+</html>
